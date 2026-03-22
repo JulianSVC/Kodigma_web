@@ -10,8 +10,6 @@ import {
   Globe,
   ShoppingCart,
   Code,
-  Users,
-  Rocket,
   MessageCircle,
   Shield,
   Clock,
@@ -21,7 +19,7 @@ import {
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeFaq, setActiveFaq] = useState(null);
+  const [activeFaq, setActiveFaq] = useState<number | null>(null); // ✅ TIPADO CORRECTO
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,13 +30,12 @@ export default function Home() {
   }, []);
 
   // Números de WhatsApp con mensajes personalizados
-  const whatsappNumber = "573224498470"; // Cámbialo por tu número real
+  const whatsappNumber = "573001234567"; // Cámbialo por tu número real
   
-  // Mensajes personalizados por producto
   const whatsappGeneral = `https://wa.me/${whatsappNumber}?text=Hola%20Kodigma%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios`;
   const whatsappManager = `https://wa.me/${whatsappNumber}?text=Hola%2C%20quiero%20el%20plan%20Manager%20Pro%20de%20%24199.900%20COP`;
   const whatsappCore = `https://wa.me/${whatsappNumber}?text=Hola%2C%20me%20interesa%20la%20asesor%C3%ADa%20para%20CorePOS%20Profesional%20de%20%24399.000%20COP`;
-  const whatsappWeb = `https://wa.me/${whatsappNumber}?text=Hola%2C%20necesito%20una%20p%C3%A1gina%20web%20para%20mi%20negocio`;
+  const whatsappWeb = `https://wa.me/${whatsappNumber}?text=Hola%2C%20necesito%20una%20p%C3%A1gina%20web%20para%i%20negocio`;
 
   // Características reales de Manager Pro
   const managerProFeatures = [
@@ -77,7 +74,6 @@ export default function Home() {
         }`}
       >
         <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-          {/* Logo */}
           <motion.div 
             className="text-2xl md:text-3xl font-rajdhani font-bold"
             whileHover={{ scale: 1.05 }}
@@ -88,7 +84,6 @@ export default function Home() {
             </span>
           </motion.div>
           
-          {/* Menú */}
           <div className="hidden md:flex space-x-8">
             {[
               { name: 'Inicio', href: '#' },
@@ -109,7 +104,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* WhatsApp móvil */}
           <a 
             href={whatsappGeneral}
             target="_blank"
@@ -123,7 +117,6 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-        {/* Fondo */}
         <div className="absolute inset-0">
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#00F0FF]/10 via-transparent to-[#00F0FF]/10"></div>
           <motion.div 
@@ -144,7 +137,6 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            {/* Título */}
             <motion.h1 
               className="text-6xl md:text-8xl font-rajdhani font-bold mb-6"
               animate={{ textShadow: ["0 0 20px rgba(0,240,255,0.3)", "0 0 40px rgba(0,240,255,0.5)", "0 0 20px rgba(0,240,255,0.3)"] }}
@@ -197,12 +189,6 @@ export default function Home() {
                 whileTap={{ scale: 0.95 }}
               >
                 <span className="relative z-10">VER PRODUCTOS</span>
-                <motion.div 
-                  className="absolute inset-0 bg-white"
-                  initial={{ x: "-100%" }}
-                  whileHover={{ x: "100%" }}
-                  transition={{ duration: 0.5 }}
-                />
               </motion.a>
               
               <motion.a 
@@ -220,7 +206,6 @@ export default function Home() {
               </motion.a>
             </motion.div>
 
-            {/* Estadísticas */}
             <motion.div 
               className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mt-16"
               initial={{ opacity: 0, y: 30 }}
@@ -303,7 +288,6 @@ export default function Home() {
                   whileHover={{ y: -10 }}
                   className="group relative bg-[#0B0E14] p-8 rounded-2xl border border-[#00F0FF]/10 hover:border-[#00F0FF]/30 transition-all duration-300"
                 >
-                  {/* Icono con glow - TODOS EN CIAN */}
                   <div className="relative mb-6">
                     <div className="absolute inset-0 bg-[#00F0FF] blur-xl opacity-0 group-hover:opacity-20 transition-opacity rounded-full"></div>
                     <Icon className="w-12 h-12 text-[#00F0FF] relative z-10" />
@@ -379,21 +363,13 @@ export default function Home() {
 
               <div className="space-y-4 mb-8">
                 {managerProFeatures.map((feature, i) => (
-                  <motion.div 
-                    key={i}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
+                  <div key={i} className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-[#00F0FF] flex-shrink-0 mt-0.5" />
                     <span className="text-sm text-[#A0A8B9]">{feature}</span>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
-              {/* Garantía */}
               <div className="bg-[#0B0E14] p-4 rounded-xl mb-6">
                 <p className="text-sm flex items-center gap-2 text-[#A0A8B9]">
                   <Shield className="w-4 h-4 text-[#00F0FF]" />
@@ -419,7 +395,17 @@ export default function Home() {
                 COMPRAR AHORA
               </a>
 
-
+              <div className="mt-4 flex justify-center gap-3">
+                <span className="text-xs bg-[#0B0E14] px-3 py-1.5 rounded-full text-[#A0A8B9] flex items-center gap-1">
+                  <CreditCard className="w-3 h-3 text-[#00F0FF]" /> Nequi
+                </span>
+                <span className="text-xs bg-[#0B0E14] px-3 py-1.5 rounded-full text-[#A0A8B9] flex items-center gap-1">
+                  <CreditCard className="w-3 h-3 text-[#00F0FF]" /> Daviplata
+                </span>
+                <span className="text-xs bg-[#0B0E14] px-3 py-1.5 rounded-full text-[#A0A8B9] flex items-center gap-1">
+                  <CreditCard className="w-3 h-3 text-[#00F0FF]" /> Tarjeta
+                </span>
+              </div>
             </motion.div>
 
             {/* CorePOS Profesional */}
@@ -444,17 +430,10 @@ export default function Home() {
 
               <div className="space-y-4 mb-8">
                 {corePosFeatures.map((feature, i) => (
-                  <motion.div 
-                    key={i}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
+                  <div key={i} className="flex items-start gap-3">
                     <Zap className="w-5 h-5 text-[#00F0FF] flex-shrink-0 mt-0.5" />
                     <span className="text-sm text-[#A0A8B9]">{feature}</span>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -553,13 +532,9 @@ export default function Home() {
                   <HelpCircle className={`w-5 h-5 text-[#00F0FF] transition-transform ${activeFaq === idx ? 'rotate-180' : ''}`} />
                 </button>
                 {activeFaq === idx && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    className="px-6 pb-4 text-[#A0A8B9] text-sm border-t border-[#00F0FF]/10 pt-4"
-                  >
+                  <div className="px-6 pb-4 text-[#A0A8B9] text-sm border-t border-[#00F0FF]/10 pt-4">
                     {faq.a}
-                  </motion.div>
+                  </div>
                 )}
               </motion.div>
             ))}
@@ -605,7 +580,7 @@ export default function Home() {
                 </div>
                 
                 <div className="text-left">
-                  <h3 className="text-xl font-rajdhani font-bold text-[#00F0FF] mb-4">Horarios</h3>
+                  <h3 className="text-xl font-rajdhani font-bold text-[#00F0FF] mb-4">Horarios reales</h3>
                   <ul className="space-y-3">
                     <li className="flex items-center gap-3 text-sm text-[#A0A8B9]">
                       <span className="w-20">Lunes a Vie</span>
@@ -654,7 +629,7 @@ export default function Home() {
               <a href="#" className="text-[#A0A8B9] hover:text-[#00F0FF] transition-colors">TikTok</a>
             </div>
             <p className="text-xs text-[#A0A8B9]">
-              © 2026 Kodigma. Todos los derechos reservados. 
+              © 2024 Kodigma. Todos los derechos reservados. 
               <span className="block mt-2">Lo que ofrecemos es lo que entregamos. Sin letra pequeña.</span>
             </p>
           </div>
